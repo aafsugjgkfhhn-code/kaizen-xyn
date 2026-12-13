@@ -1,0 +1,9 @@
+import { memo } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { theme } from '@/constants/theme';
+import { useKaizen } from '@/hooks/useKaizen';
+interface BrandHeaderProps { back?:boolean }
+export const BrandHeader=memo(function BrandHeader({back=false}:BrandHeaderProps){const {rtl}=useKaizen();return <View style={[styles.header,{flexDirection:rtl?'row-reverse':'row'}]}><View style={styles.brand}><View style={styles.logo}><Ionicons name="flame" size={25} color={theme.colors.primary}/></View><View><Text style={styles.name}>KAIZEN <Text style={styles.shadow}>SHADOW</Text></Text><Text style={styles.sub}>THE NEXT LEVEL OF ROBLOX</Text></View></View><Pressable accessibilityLabel={back?'Back':'Settings'} hitSlop={8} onPress={()=>back?(router.canGoBack()?router.back():router.replace('/(tabs)')):router.push('/(tabs)/settings')} style={({pressed})=>[styles.icon,pressed?{opacity:0.6}:null]}><Ionicons name={back?(rtl?'arrow-forward':'arrow-back'):'person-outline'} size={20} color={theme.colors.text}/></Pressable></View>;});
+const styles=StyleSheet.create({header:{paddingHorizontal:24,paddingVertical:16,alignItems:'center',justifyContent:'space-between',gap:8},brand:{flexDirection:'row',alignItems:'center',gap:10},logo:{width:42,height:46,backgroundColor:theme.colors.glass,borderColor:theme.colors.primaryDark,borderWidth:1,borderRadius:12,alignItems:'center',justifyContent:'center'},name:{fontSize:16,fontWeight:'800',color:theme.colors.text,letterSpacing:1},shadow:{color:theme.colors.primary},sub:{fontSize:8,color:theme.colors.muted,letterSpacing:1.5,marginTop:4},icon:{height:44,width:44,alignItems:'center',justifyContent:'center',borderRadius:22,borderWidth:1,borderColor:theme.colors.border,backgroundColor:theme.colors.surface}});

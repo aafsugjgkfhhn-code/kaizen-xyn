@@ -1,0 +1,3 @@
+import { useMemo, useState } from 'react';
+import { useKaizen } from '@/hooks/useKaizen';
+export function useLibrary(){const data=useKaizen();const [query,setQuery]=useState('');const [category,setCategory]=useState('all');const normalized=query.trim().toLocaleLowerCase();const scripts=useMemo(()=>data.scripts.filter(item=>item.title.toLocaleLowerCase().includes(normalized)),[data.scripts,normalized]);const categories=useMemo(()=>Array.from(new Set(data.videos.map(v=>v.category))),[data.videos]);const videos=useMemo(()=>data.videos.filter(v=>category==='all'||v.category===category),[data.videos,category]);return {...data,query,setQuery,category,setCategory,scripts,videos,categories};}

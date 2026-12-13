@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "KAIZEN SHADOW",
+    "slug": "kaizen-shadow",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/logo.png",
+    "scheme": "onspaceapp",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true },
+    "android": {
+      "adaptiveIcon": { "foregroundImage": "./assets/images/logo.png", "backgroundColor": "#08090D" },
+      "edgeToEdgeEnabled": true
+    },
+    "web": { "bundler": "metro", "output": "static", "favicon": "./assets/images/logo.png" },
+    "plugins": [
+      "expo-router",
+      ["expo-splash-screen", { "image": "./assets/images/logo.png", "imageWidth": 200, "resizeMode": "contain", "backgroundColor": "#08090D" }],
+      "expo-web-browser"
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
